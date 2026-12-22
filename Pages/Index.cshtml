@@ -1,0 +1,96 @@
+@page
+@model IndexModel
+@{
+    var site = Model.Site;
+}
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Kütüphane Kataloğu</span>
+    <h1>Binlerce kaynağa tek aramayla ulaşın</h1>
+    <p class="sub">Kitap, süreli yayın, tez ve elektronik kaynaklar arasında arayın.</p>
+
+    <form class="searchbox" action="@site.OpacSearchUrl" method="get" target="_blank">
+      <div class="selwrap">
+        <select name="idx" aria-label="Arama alanı">
+          <option value="">Tüm alanlar</option>
+          <option value="ti">Başlık</option>
+          <option value="au">Yazar</option>
+          <option value="su">Konu</option>
+          <option value="nb">ISBN</option>
+          <option value="pb">Yayıncı</option>
+        </select>
+      </div>
+      <input type="text" name="q" placeholder="Kitap adı, yazar veya konu yazın…">
+      <button type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        Ara
+      </button>
+    </form>
+
+    <div class="hero-links">
+      @foreach (var l in Model.HeroLinks)
+      {
+        <a href="@l.Url" target="_blank" rel="noopener noreferrer">@l.Text</a>
+      }
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Hızlı Erişim<span>Kütüphane hizmetlerine doğrudan ulaşın</span></h2>
+      <a class="more" href="@site.OnlineVeritabanlariUrl">Tüm hizmetler →</a>
+    </div>
+    <div class="cards">
+      @foreach (var card in Model.Cards)
+      {
+        <a class="@(card.Accent ? "card accent" : "card")" href="@card.Url">
+          <div class="ic"><partial name="_CardIcon" model="card.Icon" /></div>
+          <h3>@card.Title</h3>
+          <p>@card.Description</p>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    @foreach (var s in Model.Stats)
+    {
+      <div class="stat"><b>@s.Value</b><span>@s.Label</span></div>
+    }
+  </div>
+</div>
+
+<section style="padding-top:38px;padding-bottom:10px">
+  <div class="wrap">
+    <a class="notice" href="@site.DuyurularUrl">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></div>
+      <div>
+        <h3>@Model.NoticeTitle</h3>
+        <p>@Model.NoticeText</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kataloğa Yeni Eklenenler<span>Son eklenen kaynaklardan seçkiler</span></h2>
+      <a class="more" href="@site.OpacSearchUrl">Tümünü gör →</a>
+    </div>
+    <div class="books">
+      @foreach (var b in Model.NewBooks)
+      {
+        <a class="book" href="@b.Url">
+          <div class="cover">@b.Title</div>
+          <div class="meta"><strong>@b.Title</strong><small>@b.Publisher · @b.Year</small><span class="tag">@b.Tag</span></div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+@inject IOptions<SiteOptions> SiteOptionsAccessor
+@inject OpacContentService Content
+@{
+    var site = SiteOptionsAccessor.Value;
+    var activeNav = ViewData["ActiveNav"] as string ?? "";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@(ViewData["Title"] ?? "Kütüphane Kataloğu") — YİÜ Kütüphanesi</title>
+<link rel="icon" href="~/img/logo.png" type="image/png">
+<link rel="stylesheet" href="~/css/opac.css" asp-append-version="true">
+</head>
+<body>
+
+@if (!string.IsNullOrWhiteSpace(site.PreviewBanner))
+{
+    <div class="demo">@site.PreviewBanner</div>
+}
+
+<div class="util">
+  <div class="wrap">
+    <div class="left">
+      <a href="@site.PersonelGirisUrl">Personel Girişi</a>
+      <span class="sep"></span>
+      <a href="@site.HakkimizdaUrl">Hakkımızda</a>
+      <span class="sep"></span>
+      <a href="@site.IletisimUrl">İletişim</a>
+    </div>
+    <div class="right">
+      <a href="@site.MailUrl">@site.Eposta</a>
+      <span class="sep"></span>
+      <div class="lang"><b>TR</b><a href="@site.DilDegistirUrl">EN</a></div>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="@site.KatalogBaseUrl">
+      <img src="~/img/logo.png" alt="Yüksek İhtisas Üniversitesi Kütüphanesi">
+    </a>
+    <nav class="main">
+      <a class="@(activeNav == "Katalog" ? "active" : null)" href="@site.KatalogBaseUrl">Katalog</a>
+      <a class="@(activeNav == "E-Kaynaklar" ? "active" : null)" href="@site.OnlineVeritabanlariUrl">E-Kaynaklar</a>
+      <a class="@(activeNav == "Hizmetler" ? "active" : null)" href="@site.OduncVermeUrl">Hizmetler</a>
+      <a class="@(activeNav == "Duyurular" ? "active" : null)" href="@site.DuyurularUrl">Duyurular</a>
+      <a class="@(activeNav == "Hakkımızda" ? "active" : null)" href="@site.HakkimizdaUrl">Hakkımızda</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-ghost" href="@site.OpacShelvesUrl">Sepetim</a>
+      <a class="btn btn-red" href="@site.GirisUrl">Giriş Yap</a>
+    </div>
+  </div>
+</header>
+
+@RenderBody()
+
+<footer class="site">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="fbrand">
+          <img src="~/img/logo.png" alt="">
+        </div>
+        <p>Yüksek İhtisas Üniversitesi Merkez Kütüphanesi — sağlık alanında öncü eğitim ve araştırmayı destekleyen bilgi merkezi.</p>
+      </div>
+      <div>
+        <h4>Katalog</h4>
+        @foreach (var l in Content.GetFooterCatalogLinks())
+        {
+          <a href="@l.Url">@l.Text</a>
+        }
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        @foreach (var l in Content.GetFooterServiceLinks())
+        {
+          <a href="@l.Url">@l.Text</a>
+        }
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <p>Yüksek İhtisas Üniversitesi<br>Merkez Kütüphanesi, Ankara</p>
+        <a href="@site.MailUrl">@site.Eposta</a>
+        <a href="@site.TelefonUrl">@site.Telefon</a>
+        @foreach (var l in Content.GetFooterContactLinks())
+        {
+          <a href="@l.Url">@l.Text</a>
+        }
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Yüksek İhtisas Üniversitesi — Tüm hakları saklıdır.</span>
+      <span><a href="@site.UniversiteBaseUrl/">yuksekihtisas.edu.tr</a> · <a href="@site.KatalogBaseUrl">Koha kataloğu</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
