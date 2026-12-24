@@ -39,7 +39,7 @@ public class OpacContentService
     [
         new("4.950", "Kayıt"),
         new("8.319", "Nüsha"),
-        new("10", "Şube"),
+        new("10", "Kütüphane"),
         new("1.411", "Üye"),
     ];
 

@@ -13,6 +13,8 @@ public class SiteOptions
     public string UniversiteBaseUrl { get; set; } = "https://yuksekihtisas.edu.tr";
     public string AkademikArsivUrl { get; set; } = "https://acikerisim.yuksekihtisas.edu.tr";
 
+    public string LogoUrl { get; set; } = "https://yuksekihtisas.edu.tr";
+
     /// <summary>"Giriş Yap" butonunun hedefi. Not: güvenlik raporu (OPAC-TASARIM-GUVENLIK.md)
     /// kullanıcı girişi için KatalogBaseUrl + "/cgi-bin/koha/opac-user.pl" önerir.</summary>
     public string GirisUrl { get; set; } = "https://katalog.yuksekihtisas.edu.tr/cgi-bin/koha/opac-user.pl";
